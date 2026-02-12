@@ -49,6 +49,36 @@ values for each Reweight tweak dial. All of these have default values of zero.
    <param type="double" name="ZExpA4CCQE@PlusOneSigma"> 0.75 </param>
    <param type="double" name="ZExpA4CCQE@MinusOneSigma"> 0.75 </param>
 
+   <param type="double" name="DCZNormCCQE@PlusOneSigma"> 0.20 </param>
+   <param type="double" name="DCZNormCCQE@MinusOneSigma"> 0.15 </param>
+
+   <param type="double" name="DCZExpA0CCQE@PlusOneSigma"> 0.10 </param>
+   <param type="double" name="DCZExpA0CCQE@MinusOneSigma"> 0.10 </param>
+
+   <param type="double" name="DCZExpA1CCQE@PlusOneSigma"> 0.14 </param>
+   <param type="double" name="DCZExpA1CCQE@MinusOneSigma"> 0.14 </param>
+
+   <param type="double" name="DCZExpA2CCQE@PlusOneSigma"> 0.67 </param>
+   <param type="double" name="DCZExpA2CCQE@MinusOneSigma"> 0.67 </param>
+
+   <param type="double" name="DCZExpA3CCQE@PlusOneSigma"> 1.00 </param>
+   <param type="double" name="DCZExpA3CCQE@MinusOneSigma"> 1.00 </param>
+
+   <param type="double" name="DCZExpA4CCQE@PlusOneSigma"> 0.75 </param>
+   <param type="double" name="DCZExpA4CCQE@MinusOneSigma"> 0.75 </param>
+
+   <param type="double" name="DCZExpA5CCQE@PlusOneSigma"> 0.10 </param>
+   <param type="double" name="DCZExpA5CCQE@MinusOneSigma"> 0.10 </param>
+
+   <param type="double" name="DCZExpA6CCQE@PlusOneSigma"> 0.10 </param>
+   <param type="double" name="DCZExpA6CCQE@MinusOneSigma"> 0.10 </param>
+
+   <param type="double" name="DCZExpA7CCQE@PlusOneSigma"> 0.10 </param>
+   <param type="double" name="DCZExpA7CCQE@MinusOneSigma"> 0.10 </param>
+
+   <param type="double" name="DCZExpA8CCQE@PlusOneSigma"> 0.10 </param>
+   <param type="double" name="DCZExpA8CCQE@MinusOneSigma"> 0.10 </param>
+
    <param type="double" name="NormCCRES@PlusOneSigma"> 0.20 </param>
    <param type="double" name="NormCCRES@MinusOneSigma"> 0.20 </param>
 

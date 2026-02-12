@@ -159,6 +159,18 @@ typedef enum EGSyst {
   kXSecTwkDial_ZExpA4CCQE,        ///< tweak Z-expansion coefficient 4, affects dsigma(CCQE)/dQ2 both in shape and normalization
   kXSecTwkDial_AxFFCCQEshape,     ///< tweak axial nucleon form factors (dipole -> z-expansion) - shape only effect of dsigma(CCQE)/dQ2
 
+  // For ZExpAxialFFDirectCalculation
+  kXSecTwkDial_DCZNormCCQE,         ///< tweak Z-expansion CCQE normalization (energy independent)
+  kXSecTwkDial_DCZExpA0CCQE,        ///< tweak Z-expansion coefficient 0, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA1CCQE,        ///< tweak Z-expansion coefficient 1, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA2CCQE,        ///< tweak Z-expansion coefficient 2, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA3CCQE,        ///< tweak Z-expansion coefficient 3, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA4CCQE,        ///< tweak Z-expansion coefficient 4, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA5CCQE,        ///< tweak Z-expansion coefficient 5, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA6CCQE,        ///< tweak Z-expansion coefficient 6, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA7CCQE,        ///< tweak Z-expansion coefficient 7, affects dsigma(CCQE)/dQ2 both in shape and normalization
+  kXSecTwkDial_DCZExpA8CCQE,        ///< tweak Z-expansion coefficient 8, affects dsigma(CCQE)/dQ2 both in shape and normalization
+
   //
   //   Alternative approach to CCQE form factors (RunningMA)
   //
