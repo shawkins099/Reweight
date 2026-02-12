@@ -45,8 +45,10 @@ namespace rew   {
    static const int kModeMa               = 0;
    static const int kModeNormAndMaShape   = 1;
    static const int kModeZExp             = 2;
+   static const int kModeZExpDirectCalc   = 3; ///< direct calculation of form factor
 
    static const int fZExpMaxSyst          = 4; ///< maximum number of systematics
+   static const int fZExpDCMaxSyst        = 9; 
 
    GReWeightNuXSecCCQE();
    GReWeightNuXSecCCQE(std::string model, std::string type);
@@ -69,6 +71,7 @@ namespace rew   {
    void SetMaPath   (string p) { fMaPath     = p;    }
    // z-expansion specific options
    void SetZExpPath    (string p){ fZExpPath    = p;   }
+   void SetZExpDCPath    (string p){ fZExpDCPath = p;  }
    // RunningMa specific options
    void SetE0Path    (string p){ fE0Path    = p;   }
 
@@ -79,6 +82,7 @@ namespace rew   {
    double CalcWeightMaShape   (const EventRecord & event);
    double CalcWeightMa        (const EventRecord & event);
    double CalcWeightZExp      (const EventRecord & event);
+   double CalcWeightZExpDirectCalc (const EventRecord & event);
    double CalcWeightRPA       (const EventRecord & event);
    double CalcWeightCoulomb   (const EventRecord & event);
 
@@ -91,7 +95,8 @@ namespace rew   {
    Registry *       fXSecModelConfig; ///< config in tweaked model
    string fFFModel; ///< String name of form factor model
    bool fModelIsDipole;           ///< Using dipole form factors?
-   bool fModelIsZExp;             ///< Using Zexp form factors?
+   bool fModelIsZExp;             ///< Using (default) Zexp form factors?
+   bool fModelIsZExpDirectCalc;   ///< Using direct calculation of Zexp form factors?
    bool fModelIsMArunAxial;       ///< Using  running axial mass form factors?
    std::string fManualModelName; ///< If using a tweaked model that isn't the same as default, name
    std::string fManualModelType; ///< If using a tweaked model that isn't the same as default, type
@@ -121,6 +126,12 @@ namespace rew   {
    double  fZExpTwkDial[fZExpMaxSyst]; ///<
    double  fZExpDef    [fZExpMaxSyst]; ///<
    double  fZExpCurr   [fZExpMaxSyst]; ///< array of current parameter values
+
+   int     fZExpDCMaxCoef; ///< max number of coefficients to use
+   string  fZExpDCPath;    ///< algorithm path to get coefficients
+   double  fZExpDCTwkDial[fZExpDCMaxSyst]; ///<
+   double  fZExpDCDef    [fZExpDCMaxSyst]; ///<
+   double  fZExpDCCurr   [fZExpDCMaxSyst]; ///< array of current parameter values
 
    double fRPATwkDial; ///< 0 = default, 1 = RPA off (changes Nieves CCQE only)
 

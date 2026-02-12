@@ -43,12 +43,15 @@ using std::ostringstream;
 
 static const char* kModelDipole        = "genie::DipoleAxialFormFactorModel";
 static const char* kModelZExp          = "genie::ZExpAxialFormFactorModel";
+static const char* kModelZExpDirectCalc    = "genie::ZExpAxialFFDirectCalculation";
 static const char* kModelMArunAxial    = "genie::MArunAxialFormFactorModel";
 
 const int GReWeightNuXSecCCQE::kModeMa;
 const int GReWeightNuXSecCCQE::kModeNormAndMaShape;
 const int GReWeightNuXSecCCQE::kModeZExp;
+const int GReWeightNuXSecCCQE::kModeZExpDirectCalc;
 const int GReWeightNuXSecCCQE::fZExpMaxSyst;
+const int GReWeightNuXSecCCQE::fZExpDCMaxSyst;
 
 //_______________________________________________________________________________________
 GReWeightNuXSecCCQE::GReWeightNuXSecCCQE() :
@@ -137,11 +140,37 @@ bool GReWeightNuXSecCCQE::IsHandled(GSyst_t syst) const
        }
        break;
 
+     case ( kXSecTwkDial_DCZNormCCQE    ) :
+       if(fMode==kModeZExpDirectCalc && fModelIsZExpDirectCalc)
+       {
+          handle = true;
+       } else {
+          handle = false;
+       }
+       break;
+
      case ( kXSecTwkDial_ZExpA1CCQE ):
      case ( kXSecTwkDial_ZExpA2CCQE ):
      case ( kXSecTwkDial_ZExpA3CCQE ):
      case ( kXSecTwkDial_ZExpA4CCQE ):
        if(fMode==kModeZExp && fModelIsZExp)
+       {
+          handle = true;
+       } else {
+          handle = false;
+       }
+       break;
+
+     case ( kXSecTwkDial_DCZExpA0CCQE ):
+     case ( kXSecTwkDial_DCZExpA1CCQE ):
+     case ( kXSecTwkDial_DCZExpA2CCQE ):
+     case ( kXSecTwkDial_DCZExpA3CCQE ):
+     case ( kXSecTwkDial_DCZExpA4CCQE ):
+     case ( kXSecTwkDial_DCZExpA5CCQE ):
+     case ( kXSecTwkDial_DCZExpA6CCQE ):
+     case ( kXSecTwkDial_DCZExpA7CCQE ):
+     case ( kXSecTwkDial_DCZExpA8CCQE ):
+       if(fMode==kModeZExpDirectCalc && fModelIsZExpDirectCalc)
        {
           handle = true;
        } else {
@@ -179,6 +208,7 @@ void GReWeightNuXSecCCQE::SetSystematic(GSyst_t syst, double twk_dial)
     switch(syst) {
       case ( kXSecTwkDial_NormCCQE ) :
       case ( kXSecTwkDial_ZNormCCQE ) :
+      case ( kXSecTwkDial_DCZNormCCQE ) :
         fNormTwkDial = twk_dial;
         break;
       case ( kXSecTwkDial_MaCCQEshape ) :
@@ -201,6 +231,35 @@ void GReWeightNuXSecCCQE::SetSystematic(GSyst_t syst, double twk_dial)
       case ( kXSecTwkDial_ZExpA4CCQE ) :
         if(fZExpMaxCoef>3){ fZExpTwkDial[3] = twk_dial; }
         break;
+
+      case ( kXSecTwkDial_DCZExpA0CCQE ) :
+        if(fZExpDCMaxCoef>0){ fZExpDCTwkDial[0] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA1CCQE ) :
+        if(fZExpDCMaxCoef>1){ fZExpDCTwkDial[1] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA2CCQE ) :
+        if(fZExpDCMaxCoef>2){ fZExpDCTwkDial[2] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA3CCQE ) :
+        if(fZExpDCMaxCoef>3){ fZExpDCTwkDial[3] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA4CCQE ) :
+        if(fZExpDCMaxCoef>4){ fZExpDCTwkDial[4] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA5CCQE ) :
+        if(fZExpDCMaxCoef>5){ fZExpDCTwkDial[5] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA6CCQE ) :
+        if(fZExpDCMaxCoef>6){ fZExpDCTwkDial[6] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA7CCQE ) :
+        if(fZExpDCMaxCoef>7){ fZExpDCTwkDial[7] = twk_dial; }
+        break;
+      case ( kXSecTwkDial_DCZExpA8CCQE ) :
+        if(fZExpDCMaxCoef>8){ fZExpDCTwkDial[8] = twk_dial; }
+        break;
+
       case ( kXSecTwkDial_RPA_CCQE ) :
         fRPATwkDial = twk_dial;
         break;
@@ -224,6 +283,12 @@ void GReWeightNuXSecCCQE::Reset(void)
   {
     fZExpTwkDial[i] = 0.;
     fZExpCurr   [i] = fZExpDef[i];
+  }
+
+  for (int i=0;i<fZExpDCMaxSyst;i++)
+  {
+    fZExpDCTwkDial[i] = 0.;
+    fZExpDCCurr   [i] = fZExpDCDef[i];
   }
 
   fRPATwkDial = 0.;
@@ -303,6 +368,36 @@ void GReWeightNuXSecCCQE::Reconfigure(void)
      fNormCurr = fNormDef * (1. + fNormTwkDial * fracerr_norm);
      fNormCurr = TMath::Max(0., fNormCurr);
   }
+
+  else
+  if(fMode==kModeZExpDirectCalc && fModelIsZExpDirectCalc) {
+     int     sign_twk = 0;
+     int     sign_normtwk = utils::rew::Sign(fNormTwkDial);
+     double  fracerr_zexp = 0.;
+     double  fracerr_norm = fracerr->OneSigmaErr(kXSecTwkDial_DCZNormCCQE, sign_normtwk);
+     GSyst_t syst;
+     // loop over all indices and update each
+     for (int i=0;i<fZExpDCMaxCoef;i++)
+     {
+       switch(i){
+         case 0: syst = kXSecTwkDial_DCZExpA0CCQE; break;
+         case 1: syst = kXSecTwkDial_DCZExpA1CCQE; break;
+         case 2: syst = kXSecTwkDial_DCZExpA2CCQE; break;
+         case 3: syst = kXSecTwkDial_DCZExpA3CCQE; break;
+         case 4: syst = kXSecTwkDial_DCZExpA4CCQE; break;
+         case 5: syst = kXSecTwkDial_DCZExpA5CCQE; break;
+         case 6: syst = kXSecTwkDial_DCZExpA6CCQE; break;
+         case 7: syst = kXSecTwkDial_DCZExpA7CCQE; break;
+         case 8: syst = kXSecTwkDial_DCZExpA8CCQE; break;
+         default: return; break;
+       }
+       sign_twk = utils::rew::Sign(fZExpDCTwkDial[i]);
+       fracerr_zexp = fracerr->OneSigmaErr(syst, sign_twk);
+       fZExpDCCurr[i] = fZExpDCDef[i] * (1. + fZExpDCTwkDial[i] * fracerr_zexp);
+     }
+     fNormCurr = fNormDef * (1. + fNormTwkDial * fracerr_norm);
+     fNormCurr = TMath::Max(0., fNormCurr);
+  }
   else {
     return;
   }
@@ -323,6 +418,17 @@ void GReWeightNuXSecCCQE::Reconfigure(void)
       alg_key.str(""); // algorithm key for each coefficient
       alg_key << fZExpPath << "QEL-Z_A" << i+1;
       r.Set(alg_key.str(), fZExpCurr[i]);
+    }
+  }
+    else
+  if (fMode==kModeZExpDirectCalc)
+  {
+    ostringstream alg_key;
+    for (int i=0;i<fZExpDCMaxCoef;i++)
+    {
+      alg_key.str(""); // algorithm key for each coefficient
+      alg_key << fZExpDCPath << "QEL-Z_A" << i;
+      r.Set(alg_key.str(), fZExpDCCurr[i]);
     }
   }
   fXSecModel->Configure(r);
@@ -380,6 +486,10 @@ double GReWeightNuXSecCCQE::CalcWeight(const genie::EventRecord & event)
      wght *= this->CalcWeightNorm( event ) * this->CalcWeightZExp( event );
      return wght;
   }
+  if ( fMode==kModeZExpDirectCalc && fModelIsZExpDirectCalc ) {
+     wght *= this->CalcWeightNorm( event ) * this->CalcWeightZExpDirectCalc( event );
+     return wght;
+  }
 
   return 1.;
 }
@@ -434,6 +544,7 @@ void GReWeightNuXSecCCQE::Init(void)
   fModelIsDipole    = (strcmp(fFFModel.c_str(),kModelDipole) == 0);
   fModelIsZExp      = (strcmp(fFFModel.c_str(),kModelZExp  ) == 0);
   fModelIsMArunAxial = (strcmp(fFFModel.c_str(),kModelMArunAxial  ) == 0);
+  fModelIsZExpDirectCalc = (strcmp(fFFModel.c_str(), kModelZExpDirectCalc  ) == 0);
 
   this->RewNue    (true);
   this->RewNuebar (true);
@@ -444,6 +555,7 @@ void GReWeightNuXSecCCQE::Init(void)
   this->SetMaPath("FormFactorsAlg/AxialFormFactorModel/QEL-Ma");
   this->SetE0Path("FormFactorsAlg/AxialFormFactorModel/QEL-E0");
   this->SetZExpPath("FormFactorsAlg/AxialFormFactorModel/");
+  this->SetZExpDCPath("FormFactorsAlg/AxialFormFactorModel/");
 
   if (fModelIsDipole)
   {
@@ -465,6 +577,13 @@ void GReWeightNuXSecCCQE::Init(void)
     fZExpMaxCoef = TMath::Min(fXSecModelConfig->GetInt(fZExpPath + "QEL-Kmax"),
     this->fZExpMaxSyst);
   }
+  else if (fModelIsZExpDirectCalc)
+  {
+    this->SetMode(kModeZExp);
+    fMaDef = 0.;
+    fZExpDCMaxCoef = TMath::Min(fXSecModelConfig->GetInt(fZExpDCPath + "QEL-Kmax"),
+    this->fZExpDCMaxSyst);
+  }
 
   fNormTwkDial = 0.;
   fNormDef     = 1.;
@@ -485,6 +604,18 @@ void GReWeightNuXSecCCQE::Init(void)
     { fZExpDef[i] = 0.; }
     fZExpTwkDial[i] = 0.;
     fZExpCurr   [i] = fZExpDef[i];
+  }
+
+  for (int i=0;i<fZExpDCMaxSyst;i++)
+  {
+    alg_key.str("");
+    alg_key << fZExpDCPath << "QEL-Z_A" << i;
+    if (fModelIsZExpDirectCalc && i < fZExpDCMaxCoef)
+    { fZExpDCDef[i] = fXSecModelConfig->GetDouble(alg_key.str()); }
+    else
+    { fZExpDCDef[i] = 0.; }
+    fZExpDCTwkDial[i] = 0.;
+    fZExpDCCurr   [i] = fZExpDCDef[i];
   }
 
   fRPATwkDial = 0.;
@@ -639,6 +770,53 @@ double GReWeightNuXSecCCQE::CalcWeightZExp(const genie::EventRecord & event)
   for (int i=0;i<fZExpMaxCoef;i++)
   {
     tweaked = tweaked || (TMath::Abs(fZExpTwkDial[i]) > controls::kASmallNum);
+  }
+  if(!tweaked) { return 1.0; }
+
+  Interaction * interaction = event.Summary();
+
+  interaction->KinePtr()->UseSelectedKinematics();
+
+  // Retrieve the kinematic phase space used to generate the event
+  const KinePhaseSpace_t phase_space = event.DiffXSecVars();
+  double old_xsec = event.DiffXSec();
+
+  if (phase_space == kPSQ2fE) {
+    interaction->SetBit(kIAssumeFreeNucleon);
+  }
+
+  if (!fUseOldWeightFromFile || fNWeightChecksDone < fNWeightChecksToDo) {
+    double calc_old_xsec = fXSecModelDef->XSec(interaction, phase_space);
+    if (fNWeightChecksDone < fNWeightChecksToDo) {
+      if (std::abs(calc_old_xsec - old_xsec)/old_xsec > controls::kASmallNum) {
+        LOG("ReW",pWARN) << "Warning - default dxsec does not match dxsec saved in tree. Does the config match?";
+      }
+      fNWeightChecksDone++;
+    }
+    if(!fUseOldWeightFromFile) {
+      old_xsec = calc_old_xsec;
+    }
+  }
+  double old_weight = event.Weight();
+  double new_xsec   = fXSecModel->XSec(interaction, phase_space);
+  double new_weight = old_weight * (new_xsec/old_xsec);
+
+  interaction->KinePtr()->ClearRunningValues();
+
+  if (phase_space == kPSQ2fE) {
+    interaction->ResetBit(kIAssumeFreeNucleon);
+  }
+
+  return new_weight;
+}
+//_______________________________________________________________________________________
+double GReWeightNuXSecCCQE::CalcWeightZExpDirectCalc(const genie::EventRecord & event)
+{
+  // Basically the same as CalcWeightZExp, just over a different set of coefficients / dials
+  bool tweaked = false;
+  for (int i=0;i<fZExpDCMaxCoef;i++)
+  {
+    tweaked = tweaked || (TMath::Abs(fZExpDCTwkDial[i]) > controls::kASmallNum);
   }
   if(!tweaked) { return 1.0; }
 

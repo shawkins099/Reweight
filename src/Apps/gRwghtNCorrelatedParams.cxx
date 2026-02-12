@@ -674,6 +674,11 @@ bool FindIncompatibleSystematics(vector<GSyst_t> lsyst)
     = { kXSecTwkDial_ZNormCCQE ,  kXSecTwkDial_ZExpA1CCQE,
         kXSecTwkDial_ZExpA2CCQE,  kXSecTwkDial_ZExpA3CCQE,
         kXSecTwkDial_ZExpA4CCQE };
+  GSyst_t ccqe_zdc_shp[10]
+    = { kXSecTwkDial_DCZNormCCQE ,  kXSecTwkDial_DCZExpA0CCQE, kXSecTwkDial_DCZExpA1CCQE,
+        kXSecTwkDial_DCZExpA2CCQE,  kXSecTwkDial_DCZExpA3CCQE, kXSecTwkDial_DCZExpA4CCQE,
+        kXSecTwkDial_DCZExpA5CCQE,  kXSecTwkDial_DCZExpA6CCQE, kXSecTwkDial_DCZExpA7CCQE,
+        kXSecTwkDial_DCZExpA8CCQE };
   // CC Res
   GSyst_t ccres_shp[2]
     = { kXSecTwkDial_MaCCRES,     kXSecTwkDial_MvCCRES };
@@ -708,6 +713,7 @@ bool FindIncompatibleSystematics(vector<GSyst_t> lsyst)
       for ( it1=it0; it1 != lsyst.end(); it1++ ) {
         for(int i=0;i<2;i++){ if(ccqe_ma_shp_norm[i] == *it1) return false; }
         for(int i=0;i<5;i++){ if(ccqe_z_shp[i]       == *it1) return false; }
+        for(int i=0;i<10;i++){ if(ccqe_zdc_shp[i]    == *it1) return false; }
       }
       break;
     case kXSecTwkDial_NormCCQE:
@@ -715,6 +721,8 @@ bool FindIncompatibleSystematics(vector<GSyst_t> lsyst)
       for ( it1=it0; it1 != lsyst.end(); it1++ ) {
         for(int i=0;i<1;i++){ if(ccqe_ma_shp[i]      == *it1) return false; }
         for(int i=0;i<5;i++){ if(ccqe_z_shp[i]       == *it1) return false; }
+        for(int i=0;i<10;i++){ if(ccqe_zdc_shp[i]    == *it1) return false; }
+
       }
       break;
     case kXSecTwkDial_ZNormCCQE:
@@ -725,7 +733,25 @@ bool FindIncompatibleSystematics(vector<GSyst_t> lsyst)
       for( it1=it0; it1 != lsyst.end(); it1++ ) {
         for(int i=0;i<1;i++){ if(ccqe_ma_shp[i]      == *it1) return false; }
         for(int i=0;i<2;i++){ if(ccqe_ma_shp_norm[i] == *it1) return false; }
+        for(int i=0;i<10;i++){ if(ccqe_zdc_shp[i]    == *it1) return false; }
       }
+      break;
+
+    case kXSecTwkDial_DCZNormCCQE:
+    case kXSecTwkDial_DCZExpA0CCQE:
+    case kXSecTwkDial_DCZExpA1CCQE:
+    case kXSecTwkDial_DCZExpA2CCQE:
+    case kXSecTwkDial_DCZExpA3CCQE:
+    case kXSecTwkDial_DCZExpA4CCQE:
+    case kXSecTwkDial_DCZExpA5CCQE:
+    case kXSecTwkDial_DCZExpA6CCQE:
+    case kXSecTwkDial_DCZExpA7CCQE:
+    case kXSecTwkDial_DCZExpA8CCQE:
+       for( it1=it0; it1 != lsyst.end(); it1++ ) {
+        for(int i=0;i<1;i++){ if(ccqe_ma_shp[i]      == *it1) return false; }
+        for(int i=0;i<2;i++){ if(ccqe_ma_shp_norm[i] == *it1) return false; }
+        for(int i=0;i<5;i++){ if(ccqe_z_shp[i]       == *it1) return false; }
+       }
       break;
     // CC RES
     case kXSecTwkDial_MaCCRES:
@@ -816,6 +842,23 @@ void AdoptWeightCalcs (vector<GSyst_t> lsyst, GReWeight & rw)
         GReWeightNuXSecCCQE * rwccqe =
           dynamic_cast<GReWeightNuXSecCCQE *> (rw.WghtCalc("xsec_ccqe"));
         rwccqe->SetMode(GReWeightNuXSecCCQE::kModeZExp);
+      }
+    case kXSecTwkDial_DCZNormCCQE:
+    case kXSecTwkDial_DCZExpA0CCQE:
+    case kXSecTwkDial_DCZExpA1CCQE:
+    case kXSecTwkDial_DCZExpA2CCQE:
+    case kXSecTwkDial_DCZExpA3CCQE:
+    case kXSecTwkDial_DCZExpA4CCQE:
+    case kXSecTwkDial_DCZExpA5CCQE:
+    case kXSecTwkDial_DCZExpA6CCQE:
+    case kXSecTwkDial_DCZExpA7CCQE:
+    case kXSecTwkDial_DCZExpA8CCQE:
+      if ( ! rw.WghtCalc("xsec_ccqe") ){
+        LOG("grwghtnp", pNOTICE) << "Adopting xsec_ccqe weight calc";
+        rw.AdoptWghtCalc( "xsec_ccqe", new GReWeightNuXSecCCQE );
+        GReWeightNuXSecCCQE * rwccqe =
+          dynamic_cast<GReWeightNuXSecCCQE *> (rw.WghtCalc("xsec_ccqe"));
+        rwccqe->SetMode(GReWeightNuXSecCCQE::kModeZExpDirectCalc);
       }
     break;
     // CC Res

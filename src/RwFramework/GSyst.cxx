@@ -38,6 +38,16 @@ std::map<GSyst_t, std::string> GSyst::BuildGSystToStringMap() {
   temp_map[ kXSecTwkDial_ZExpA2CCQE ]       = "ZExpA2CCQE";
   temp_map[ kXSecTwkDial_ZExpA3CCQE ]       = "ZExpA3CCQE";
   temp_map[ kXSecTwkDial_ZExpA4CCQE ]       = "ZExpA4CCQE";
+  temp_map[ kXSecTwkDial_DCZNormCCQE ]        = "DCZNormCCQE";
+  temp_map[ kXSecTwkDial_DCZExpA0CCQE ]       = "DCZExpA0CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA1CCQE ]       = "DCZExpA1CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA2CCQE ]       = "DCZExpA2CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA3CCQE ]       = "DCZExpA3CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA4CCQE ]       = "DCZExpA4CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA5CCQE ]       = "DCZExpA5CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA6CCQE ]       = "DCZExpA6CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA7CCQE ]       = "DCZExpA7CCQE";
+  temp_map[ kXSecTwkDial_DCZExpA8CCQE ]       = "DCZExpA8CCQE";
   temp_map[ kXSecTwkDial_AxFFCCQEshape ]    = "AxFFCCQEshape";
   temp_map[ kXSecTwkDial_VecFFCCQEshape ]   = "VecFFCCQEshape";
   temp_map[ kXSecTwkDial_NormCCRES ]        = "NormCCRES";
